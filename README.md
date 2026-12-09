@@ -114,4 +114,33 @@ Each script in `numbers/` prints the numbers of a group of sentences, labeled wi
 
 `scripts/compare_tables.py OLD NEW` compares two output tables row by row (used to check reruns).
 
+## Lean proofs (§2 and Appendix A)
+
+`lean/` holds the Lean 4 proofs of the theorems on macro sets in free abelian and free monoids, imported with
+their history from V. Aksenov's `lean-fun` (branch `toy-math-model`, commit `e44a0e0`), by his permission, plus
+`LeanFun/Fibonacci.lean` for Theorem 6. Lean and Mathlib are pinned to `v4.27.0-rc1`.
+
+| Paper | File | Lean theorem |
+|---|---|---|
+| Theorem 1 (place notation gives exponential expansion) | `LeanFun/theorem1.lean` | `theorem_1_place_notation_exponential_expansion` |
+| Theorem 2 (polylogarithmic growth rate gives at most quasi-exponential expansion) | `LeanFun/theorem2.lean` | `theorem_2_quasi_exponential_expansion` |
+| Theorem 3 (polynomial growth rate gives infinite expansion) | `LeanFun/theorem3.lean` | `theorem_3_polynomial_density` |
+| Theorem 4 (polynomial growth rate gives linear expansion in F_n) | `LeanFun/theorem4.lean` | `theorem_4_polynomial_density` |
+| Theorem 5 (probabilistic sparse macros give superlinear expansion in F_n) | `LeanFun/theorem5.lean` | `theorem5` |
+| Theorem 6 (Fibonacci macros give exponential expansion) | `LeanFun/Fibonacci.lean` | `fib_expansion` |
+| Theorem 7 (double-logarithmic growth gives polynomial expansion) | `LeanFun/theorem6.lean` | `theorem6` |
+| Theorem 8 (finite macro gives linear expansion) | `LeanFun/theorem7.lean` | `theorem7` |
+
+The file names follow the order in which the proofs were written, not the paper's numbering. To check them:
+
+```
+cd lean
+lake exe cache get
+lake build LeanFun.theorem1 LeanFun.theorem2 LeanFun.theorem3 LeanFun.theorem4 LeanFun.theorem5 \
+  LeanFun.theorem6 LeanFun.theorem7 LeanFun.Fibonacci
+```
+
+(`lake build` alone builds nothing, since the root file `LeanFun.lean` is empty.) `#print axioms` gives
+`[propext, Classical.choice, Quot.sound]` for all eight theorems.
+
 License: MIT (see `LICENSE`).
