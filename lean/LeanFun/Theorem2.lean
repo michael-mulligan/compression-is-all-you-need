@@ -1,6 +1,8 @@
 import LeanFun.Definitions
 import Mathlib
 
+namespace Theorem2
+
 open abelian
 
 def thm2RelevantGenerators (n : ℕ) (M : Set (FreeAbelianMonoid n)) (r : ℕ) : Set (FreeAbelianMonoid n) :=
@@ -1110,4 +1112,4 @@ theorem theorem_2_quasi_exponential_expansion (n : ℕ)
     le_trans hnatR' hmul
   exact (not_lt_of_ge hfinal) hgrow
 
-
+end Theorem2

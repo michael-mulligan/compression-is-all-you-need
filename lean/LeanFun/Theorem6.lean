@@ -1,10 +1,6 @@
-import Mathlib
+import LeanFun.Definitions
 
-abbrev abelian.FreeAbelianMonoid (n : ℕ) := Multiset (Fin n)
-
-def abelian.A (n : ℕ) : Set (abelian.FreeAbelianMonoid n) := { m | ∃ i : Fin n, m = Multiset.replicate 1 i }
-
-def abelian.Ball {n : ℕ} (s : ℕ) (G : Set (abelian.FreeAbelianMonoid n)) : Set (abelian.FreeAbelianMonoid n) := { m | ∃ l : List (abelian.FreeAbelianMonoid n), l.length ≤ s ∧ (∀ x ∈ l, x ∈ G) ∧ l.sum = m }
+namespace Theorem6
 
 def fibMacros : Set (abelian.FreeAbelianMonoid 1) := { m | ∃ j : ℕ, 1 ≤ j ∧ m = Multiset.replicate (Nat.fib (2 * j + 1)) (0 : Fin 1) }
 
@@ -623,7 +619,7 @@ theorem fib_expansion_iff (s r : ℕ) : abelian.Ball r (abelian.A 1) ⊆ abelian
     rcases fib_coverage s m.card hlt' with ⟨l, hlens, hmem, hsum⟩
     exact ⟨l, hlens, hmem, hsum⟩
 
-theorem fib_expansion (s : ℕ) : (abelian.Ball (Nat.fib (2 * s + 2) - 1) (abelian.A 1) ⊆ abelian.Ball s (fibMacros ∪ abelian.A 1)) ∧ (¬ (abelian.Ball (Nat.fib (2 * s + 2)) (abelian.A 1) ⊆ abelian.Ball s (fibMacros ∪ abelian.A 1))) := by
+theorem theorem_6_fibonacci_exponential_expansion (s : ℕ) : (abelian.Ball (Nat.fib (2 * s + 2) - 1) (abelian.A 1) ⊆ abelian.Ball s (fibMacros ∪ abelian.A 1)) ∧ (¬ (abelian.Ball (Nat.fib (2 * s + 2)) (abelian.A 1) ⊆ abelian.Ball s (fibMacros ∪ abelian.A 1))) := by
   constructor
   · exact (fib_expansion_iff s (Nat.fib (2 * s + 2) - 1)).2 le_rfl
   · intro h
@@ -633,3 +629,5 @@ theorem fib_expansion (s : ℕ) : (abelian.Ball (Nat.fib (2 * s + 2) - 1) (abeli
       rw [Nat.fib_pos]
       omega
     omega
+
+end Theorem6

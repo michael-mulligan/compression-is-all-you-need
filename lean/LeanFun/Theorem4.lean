@@ -1,5 +1,7 @@
 import LeanFun.Definitions
 
+namespace Theorem4
+
 open free
 
 def isGoodDLemma4 (n : ℕ) (c p : ℝ) (d : ℕ) : Prop :=
@@ -1652,3 +1654,4 @@ theorem theorem_4_polynomial_density (n : ℕ) (hn : n ≥ 2)
   -- Contradiction
   exact (not_lt_of_ge hle) hpow_lt''
 
+end Theorem4

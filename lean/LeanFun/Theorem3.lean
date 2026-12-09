@@ -1,5 +1,7 @@
 import LeanFun.Definitions
 
+namespace Theorem3
+
 open abelian
 
 def isWarring (k : ℕ) (n : ℕ) : Prop :=
@@ -393,4 +395,4 @@ theorem theorem_3_polynomial_density (n k : ℕ) (hk : k ≥ 2) :
     -- warring ball
     simpa using polyMacroSet_warring_ball n k g hk hg r
 
-
+end Theorem3

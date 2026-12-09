@@ -1,6 +1,8 @@
 import LeanFun.Definitions
 
 import Mathlib
+
+namespace Theorem7
 open abelian
 
 def DoublyMacroSet (b : ℕ) : Set (FreeAbelianMonoid 1) :=
@@ -1698,7 +1700,7 @@ theorem dblmacro_expansion_lower (b : ℕ) (hb : 2 ≤ b) : ∃ C₁ : ℝ, 0 < 
       exact Int.toNat_le_toNat <| Int.ceil_mono <| mul_le_mul_of_nonneg_right (min_le_right _ _) hlb_nonneg
     exact Set.Subset.trans hmono hbase
 
-theorem theorem6 (b : ℕ) (hb : 2 ≤ b) : let M := DoublyMacroSet b
+theorem theorem_7_double_log_polynomial_expansion (b : ℕ) (hb : 2 ≤ b) : let M := DoublyMacroSet b
   (∃ (d1 d2 : ℝ), ∀ (x : ℕ), (x ≥ b ^ b) → 0 < d1 ∧ 0 < d2
       ∧ d1 * (Real.log (Real.log x)) ≤ (M ∩ (Ball x (A 1))).ncard
       ∧ (M ∩ (Ball x (A 1))).ncard ≤ d2 * (Real.log (Real.log x))) ∧
@@ -1719,3 +1721,5 @@ theorem theorem6 (b : ℕ) (hb : 2 ≤ b) : let M := DoublyMacroSet b
     constructor
     · exact hlower s hs
     · exact hupper s hs
+
+end Theorem7

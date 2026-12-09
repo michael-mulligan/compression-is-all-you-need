@@ -1,5 +1,6 @@
 import LeanFun.Definitions
 
+namespace Theorem5
 
 open scoped BigOperators
 open scoped ENNReal
@@ -3422,7 +3423,7 @@ theorem theorem5_from_alternative_eventually_exp_le_expansion (n : ℕ) (M : Set
         ENNReal.ofReal (rNat s : ℝ) from ENNReal.ofReal_le_ofReal hexp_le)
   exact le_trans hofReal_le hs
 
-theorem theorem5 (n : ℕ) (hn : 2 ≤ n) :
+theorem theorem_5_sparse_macros_superlinear_expansion (n : ℕ) (hn : 2 ≤ n) :
     ∃ M : Set (FreeMonoid (Fin n)),
       Tendsto
         (fun r : ℕ =>
@@ -3446,4 +3447,4 @@ theorem theorem5 (n : ℕ) (hn : 2 ≤ n) :
   refine ⟨K, c, hKpos, hcpos, hBall, ?_⟩
   exact theorem5_from_alternative_eventually_exp_le_expansion n M c hBallExp
 
-
+end Theorem5

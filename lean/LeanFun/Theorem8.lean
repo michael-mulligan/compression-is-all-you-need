@@ -1,5 +1,7 @@
 import LeanFun.Definitions
 
+namespace Theorem8
+
 open abelian
 
 theorem Ball_mono {n : ℕ} {R : ℕ} {X Y : Set (FreeAbelianMonoid n)} (hXY : X ⊆ Y) :
@@ -66,7 +68,7 @@ theorem replicate_mem_Ball_A1 (r : ℕ) :
     exact ⟨(0 : Fin 1), rfl⟩
   · simpa [List.sum_replicate, Multiset.nsmul_singleton]
 
-theorem theorem7 (M : Finset (FreeAbelianMonoid 1)) :
+theorem theorem_8_finite_macro_linear_expansion (M : Finset (FreeAbelianMonoid 1)) :
   ∃ C₁ C₂ : ℝ,
     0 < C₁ ∧ 0 < C₂ ∧
     (∀ (s : ℕ), (s ≥ 1) →
@@ -112,3 +114,5 @@ theorem theorem7 (M : Finset (FreeAbelianMonoid 1)) :
         simp [hwcard, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
       exact this (by
         simpa [Nat.mul_comm] using hcard)
+
+end Theorem8

@@ -1,5 +1,7 @@
 import LeanFun.Definitions
 
+namespace Theorem1
+
 open abelian
 
 theorem ball_A_iff_card_le {n : ℕ} {R : ℕ} (m : FreeAbelianMonoid n) :
@@ -1548,3 +1550,4 @@ theorem theorem_1_place_notation_exponential_expansion (n b : ℕ)
   · exact macro_log_density n b h1 hb
   · exact macro_expansion_bounds n b h1 hb
 
+end Theorem1

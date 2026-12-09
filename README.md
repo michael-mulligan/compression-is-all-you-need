@@ -118,29 +118,36 @@ Each script in `numbers/` prints the numbers of a group of sentences, labeled wi
 
 `lean/` holds the Lean 4 proofs of the theorems on macro sets in free abelian and free monoids, imported with
 their history from V. Aksenov's `lean-fun` (branch `toy-math-model`, commit `e44a0e0`), by his permission, plus
-`LeanFun/Fibonacci.lean` for Theorem 6. Lean and Mathlib are pinned to `v4.27.0-rc1`.
+the proof of Theorem 6. Lean and Mathlib are pinned to `v4.27.0-rc1`.
 
 | Paper | File | Lean theorem |
 |---|---|---|
-| Theorem 1 (place notation gives exponential expansion) | `LeanFun/theorem1.lean` | `theorem_1_place_notation_exponential_expansion` |
-| Theorem 2 (polylogarithmic growth rate gives at most quasi-exponential expansion) | `LeanFun/theorem2.lean` | `theorem_2_quasi_exponential_expansion` |
-| Theorem 3 (polynomial growth rate gives infinite expansion) | `LeanFun/theorem3.lean` | `theorem_3_polynomial_density` |
-| Theorem 4 (polynomial growth rate gives linear expansion in F_n) | `LeanFun/theorem4.lean` | `theorem_4_polynomial_density` |
-| Theorem 5 (probabilistic sparse macros give superlinear expansion in F_n) | `LeanFun/theorem5.lean` | `theorem5` |
-| Theorem 6 (Fibonacci macros give exponential expansion) | `LeanFun/Fibonacci.lean` | `fib_expansion` |
-| Theorem 7 (double-logarithmic growth gives polynomial expansion) | `LeanFun/theorem6.lean` | `theorem6` |
-| Theorem 8 (finite macro gives linear expansion) | `LeanFun/theorem7.lean` | `theorem7` |
+| Theorem 1 (place notation gives exponential expansion) | `LeanFun/Theorem1.lean` | `Theorem1.theorem_1_place_notation_exponential_expansion` |
+| Theorem 2 (polylogarithmic growth rate gives at most quasi-exponential expansion) | `LeanFun/Theorem2.lean` | `Theorem2.theorem_2_quasi_exponential_expansion` |
+| Theorem 3 (polynomial growth rate gives infinite expansion) | `LeanFun/Theorem3.lean` | `Theorem3.theorem_3_polynomial_density` |
+| Theorem 4 (polynomial growth rate gives linear expansion) | `LeanFun/Theorem4.lean` | `Theorem4.theorem_4_polynomial_density` |
+| Theorem 5 (probabilistic sparse macros give superlinear expansion in F_n) | `LeanFun/Theorem5.lean` | `Theorem5.theorem_5_sparse_macros_superlinear_expansion` |
+| Theorem 6 (Fibonacci macros give exponential expansion) | `LeanFun/Theorem6.lean` | `Theorem6.theorem_6_fibonacci_exponential_expansion` |
+| Theorem 7 (double-logarithmic growth gives polynomial expansion) | `LeanFun/Theorem7.lean` | `Theorem7.theorem_7_double_log_polynomial_expansion` |
+| Theorem 8 (finite macro gives linear expansion) | `LeanFun/Theorem8.lean` | `Theorem8.theorem_8_finite_macro_linear_expansion` |
 
-The file names follow the order in which the proofs were written, not the paper's numbering. To check them:
+The definitions shared by all eight (free abelian and free monoids, balls, the generating set) are in
+`LeanFun/Definitions.lean`. To check the proofs:
 
 ```
 cd lean
 lake exe cache get
-lake build LeanFun.theorem1 LeanFun.theorem2 LeanFun.theorem3 LeanFun.theorem4 LeanFun.theorem5 \
-  LeanFun.theorem6 LeanFun.theorem7 LeanFun.Fibonacci
+lake build
+lake env lean CheckAxioms.lean
 ```
 
-(`lake build` alone builds nothing, since the root file `LeanFun.lean` is empty.) `#print axioms` gives
-`[propext, Classical.choice, Quot.sound]` for all eight theorems.
+The last command prints the axioms each theorem uses: `[propext, Classical.choice, Quot.sound]` for all eight.
+
+The paper's links point to the original files, where the proofs of Theorems 7 and 8 are `theorem6.lean` and
+`theorem7.lean`. Here the files were renamed to the paper's numbering, each was put in its own namespace so that
+all eight can be built together, the main theorems of 5–8 were renamed, `CheckAxioms.lean` was added, and the
+template README and CI workflows of the original were removed. The proof of Theorem 6 uses the shared definitions
+instead of its own copies; its copy of `A` was written differently but is provably the same set. The proofs are
+otherwise unchanged; the original files are in the history.
 
 License: MIT (see `LICENSE`).
