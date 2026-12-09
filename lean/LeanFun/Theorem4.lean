@@ -1654,4 +1654,41 @@ theorem theorem_4_polynomial_density (n : ℕ) (hn : n ≥ 2)
   -- Contradiction
   exact (not_lt_of_ge hle) hpow_lt''
 
+/-- A `d` as in `theorem_4_polynomial_density` exists: `n ^ d` eventually beats `d ^ (p + 1)`. -/
+theorem lemma4_exists_good_d (n : ℕ) (hn : n ≥ 2) (c : ℝ) (hc : c > 0) (p : ℝ) :
+    ∃ d : ℕ, isGoodDLemma4 n c p d := by
+  set k : ℕ := ⌈p + 1⌉₊
+  set K : ℝ := 4 * Real.exp 1 * (n + c)
+  have hn1 : (1 : ℝ) < n := by exact_mod_cast (show 1 < n by omega)
+  have hK : 0 < K := by positivity
+  have hlim := tendsto_pow_const_div_const_pow_of_one_lt k hn1
+  have hev : ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ k / (n : ℝ) ^ m < 1 / K :=
+    hlim.eventually (gt_mem_nhds (by positivity))
+  obtain ⟨d, hd, hd3⟩ := (hev.and (Filter.eventually_ge_atTop 3)).exists
+  refine ⟨d, hd3, ?_⟩
+  have hnd : (0 : ℝ) < (n : ℝ) ^ d := by positivity
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast (show 1 ≤ d by omega)
+  have hpow : Real.rpow d (p + 1) ≤ (d : ℝ) ^ k := by
+    rw [← Real.rpow_natCast]
+    exact Real.rpow_le_rpow_of_exponent_le hd1 (Nat.le_ceil _)
+  have hlt : K * (d : ℝ) ^ k < (n : ℝ) ^ d := by
+    rw [div_lt_div_iff₀ hnd hK] at hd
+    linarith
+  have hrn : Real.rpow n d = (n : ℝ) ^ d := Real.rpow_natCast _ _
+  rw [gt_iff_lt, hrn]
+  calc 4 * Real.exp 1 * (n + c) * Real.rpow d (p + 1) ≤ K * (d : ℝ) ^ k :=
+        mul_le_mul_of_nonneg_left hpow hK.le
+    _ < (n : ℝ) ^ d := hlt
+
+/-- Theorem 4 as stated in the paper: there is a constant `d = d(n, p, c)` with `f(s) < d s` for all
+`s ≥ 1`, for every macro set `M` with at most `c l ^ p` macros of each length `l ≥ 2`. -/
+theorem theorem_4_linear_expansion (n : ℕ) (hn : n ≥ 2)
+  (c : ℝ) (hc : c > 0)
+  (p : ℝ) (hp : p ≥ 0) :
+    ∃ d : ℕ, ∀ M : Set (FreeMonoid (Fin n)),
+      (∀ l : ℕ, l ≥ 2 → (Set.ncard { x ∈ M | x.length = l } ≤ c * Real.rpow l p )) →
+      ∀ s : ℕ, s ≥ 1 → ¬ (Ball (d * s) (A n) ⊆ Ball s (M ∪ (A n))) := by
+  obtain ⟨d, hd⟩ := lemma4_exists_good_d n hn c hc p
+  exact ⟨d, fun M hG s hs => theorem_4_polynomial_density n hn M c hc p hp hG s d ⟨hs, hd⟩⟩
+
 end Theorem4
